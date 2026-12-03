@@ -4,12 +4,41 @@
 
 ---
 
+<a id="nb-hand-overlay"></a>
+
+## 给平板视频补一只会操作的手
+
+`nb-hand-overlay` 可以把一只写实右手叠在已经剪好的视频上，让食指点中开关、拖动滑块，或跟随旋转按钮绕弧线移动。只需提供能看清操作的成片。有鼠标时可以跟踪箭头尖端，没有鼠标时可以跟踪控件本身。把完整 ZIP 发给能运行本地命令的助手即可复用。
+
+[下载独立安装包](https://github.com/jialun0217/ai-short-video-product-visual-sop/raw/refs/heads/main/downloads/nb-hand-overlay-v1.zip) · [看 2.8 秒样片](skill/nb-hand-overlay/assets/demo/preview.mp4) · [查看轨迹与导出说明](skill/nb-hand-overlay/SKILL.md)
+
+### 交给 AntiGravity、Codex 或 Claude Code
+
+下载 ZIP，把它和要处理的视频一同交给助手，再发送下面这段话。
+
+> 把附件里的 `nb-hand-overlay` 安装到当前项目，先用包内样片试跑。然后找到我这条视频里真正被操作的控件，让食指在控件开始动的那一帧落下，拖动时跟住，松开后抬手。保留原音轨，输出合成 MP4 和可单独剪辑的透明手部 MOV。
+
+### 自己安装和试跑
+
+准备 Python 3.10 或以上，以及可从终端调用的 `ffmpeg` 和 `ffprobe`。FFmpeg 需要包含 `libx264` 和 `prores_ks` 编码器。解压后进入 `nb-hand-overlay` 文件夹，在 Python 虚拟环境中执行以下命令。将示例中的项目路径替换为自己的已有项目目录。使用 Codex 或 Claude Code 时，将 `antigravity` 改为 `codex` 或 `claude-code`。
+
+```sh
+python -m pip install -r requirements.txt
+python install.py --agent antigravity --project "/path/to/your/project"
+python scripts/hand_overlay.py assets/demo/input.mp4 assets/demo/track.json demo-hand.mp4
+```
+
+播放 `demo-hand.mp4`，食指应按住绿色滑块、向左拖动，然后抬起。处理自己的视频时，按新片的时间和控件位置生成轨迹。导出透明图层时加 `--layer`，再按脚本给出的时间把 MOV 放在原片上方。两种导出命令和坐标示例见[完整使用说明](skill/nb-hand-overlay/SKILL.md)。
+
+---
+
 ## 一、目录结构总览
 
 ```text
 NB实验室_短视频产品视觉实战分享包/
 ├── README_产品视觉实战方法论与SOP指南.md   # 本文件：核心方法论、避坑铁律与 Agent 执行清单
 ├── skill/
+│   ├── nb-hand-overlay/                    # 写实手部叠加、控件跟踪与透明轨道导出
 │   └── short-video-remake-sop/
 │       └── SKILL.md                        # 完整工业化复刻 SOP（可直接放入 ~/.gemini/config/skills/ 安装）
 ├── scripts/

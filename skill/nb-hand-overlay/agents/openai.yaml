@@ -1,0 +1,4 @@
+interface:
+  display_name: "NB 写实手部叠加"
+  short_description: "在平板录屏里叠加写实手指，按控件的真实轨迹点击、拖动和旋转"
+  default_prompt: "使用 $nb-hand-overlay，找到这段视频里正在操作的控件，把写实食指对齐并导出预览。"
