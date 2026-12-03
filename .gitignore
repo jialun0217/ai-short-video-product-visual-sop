@@ -1,0 +1,27 @@
+# macOS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / Remotion
+node_modules/
+remotion/out/
+remotion/build/
+*.log
+
+# Large media & binary deliverables (keep repo lightweight; track only code, docs, skills & small QA examples)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.aac
+*.mp3
+!examples/*.jpg
+!examples/*.png
